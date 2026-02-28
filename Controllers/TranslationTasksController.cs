@@ -50,7 +50,9 @@ public class TranslationTasksController : ControllerBase
 
         if (task is null) return NotFound();
 
-        task.SourceText = updated.SourceText;
+        task.SourceLanguage = updated.SourceLanguage;
+        task.TargetLanguage = updated.TargetLanguage;
+        task.SourceContent = updated.SourceContent;
         task.TranslatedText = updated.TranslatedText;
         task.Status = updated.Status;
 

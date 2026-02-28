@@ -1,6 +1,127 @@
-@NexusHub_HostAddress = http://localhost:5160
+@host = http://localhost:5160
 
-GET {{NexusHub_HostAddress}}/weatherforecast/
-Accept: application/json
+### Health check
+GET {{host}}/health
 
 ###
+
+### Get all projects (empty at first)
+GET {{host}}/api/projects
+
+###
+
+### Create project 1
+POST {{host}}/api/projects
+Content-Type: application/json
+
+{
+  "title": "Annual Report 2025",
+  "description": "Translate the 2025 annual report for Acme Corp",
+  "clientName": "Acme Corp",
+  "deadline": "2026-03-31T00:00:00Z"
+}
+
+###
+
+### Create project 2
+POST {{host}}/api/projects
+Content-Type: application/json
+
+{
+  "title": "Summer Marketing Campaign",
+  "clientName": "GlobalBrand"
+}
+
+###
+
+### Get all projects (should now have 2)
+GET {{host}}/api/projects
+
+###
+
+### Get project by id
+GET {{host}}/api/projects/1
+
+###
+
+### Update project 1 status to InProgress (status: 1)
+PUT {{host}}/api/projects/1
+Content-Type: application/json
+
+{
+  "title": "Annual Report 2025",
+  "description": "Translate the 2025 annual report for Acme Corp",
+  "clientName": "Acme Corp",
+  "deadline": "2026-03-31T00:00:00Z",
+  "status": 1
+}
+
+###
+
+### Create task 1 under project 1
+POST {{host}}/api/projects/1/tasks
+Content-Type: application/json
+
+{
+  "sourceLanguage": "English",
+  "targetLanguage": "German",
+  "sourceContent": "This report summarizes the financial performance of Acme Corp for the fiscal year 2025."
+}
+
+###
+
+### Create task 2 under project 1
+POST {{host}}/api/projects/1/tasks
+Content-Type: application/json
+
+{
+  "sourceLanguage": "English",
+  "targetLanguage": "German",
+  "sourceContent": "Revenue grew by 12% compared to the previous year, reaching a record high of $4.2 billion."
+}
+
+###
+
+### Create task under project 2 (different language pair)
+POST {{host}}/api/projects/2/tasks
+Content-Type: application/json
+
+{
+  "sourceLanguage": "English",
+  "targetLanguage": "French",
+  "sourceContent": "Experience the world like never before with our new summer collection."
+}
+
+###
+
+### Get all tasks for project 1
+GET {{host}}/api/projects/1/tasks
+
+###
+
+### Update task 1 — add translation, mark as Done (status: 2)
+PUT {{host}}/api/projects/1/tasks/1
+Content-Type: application/json
+
+{
+  "sourceLanguage": "English",
+  "targetLanguage": "German",
+  "sourceContent": "This report summarizes the financial performance of Acme Corp for the fiscal year 2025.",
+  "translatedText": "Dieser Bericht fasst die finanzielle Leistung von Acme Corp für das Geschäftsjahr 2025 zusammen.",
+  "status": 2
+}
+
+###
+
+### Delete task 2 from project 1
+DELETE {{host}}/api/projects/1/tasks/2
+
+###
+
+### Try to get tasks for a non-existent project (expect 404)
+GET {{host}}/api/projects/999/tasks
+
+###
+
+### Delete project 2 (cascades — deletes its tasks too)
+DELETE {{host}}/api/projects/2

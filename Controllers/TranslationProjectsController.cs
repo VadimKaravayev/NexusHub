@@ -47,8 +47,6 @@ public class TranslationProjectsController : ControllerBase
 
         project.Title = updated.Title;
         project.Description = updated.Description;
-        project.SourceLanguage = updated.SourceLanguage;
-        project.TargetLanguage = updated.TargetLanguage;
         project.Status = updated.Status;
         project.Deadline = updated.Deadline;
         project.ClientName = updated.ClientName;
