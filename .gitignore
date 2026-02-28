@@ -1,0 +1,29 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+
+## Secrets & environment
+*.env
+appsettings.Development.json
+
+## OS
+.DS_Store
+Thumbs.db
+
+## IDEs
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+
+## NuGet
+*.nupkg
+**/packages/

@@ -1,0 +1,6 @@
+@NexusHub_HostAddress = http://localhost:5160
+
+GET {{NexusHub_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
